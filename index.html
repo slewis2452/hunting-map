@@ -18,12 +18,7 @@
         extend: {
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
           colors: {
-            tactical: {
-              950: '#0a0a0c',
-              900: '#141418',
-              800: '#202026',
-              700: '#2e2e36'
-            }
+            neon: '#39FF14'
           }
         }
       }
@@ -36,7 +31,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #0a0a0c;
+      background-color: #09090b;
       color: #f8fafc;
       font-family: 'Inter', system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
@@ -51,14 +46,13 @@
       background: #111318;
     }
 
-    /* Hide scrollbars nicely for horizontal chips */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* Bottom navigation dock */
     .bottom-dock {
-      background: rgba(18, 18, 22, 0.96);
-      backdrop-filter: blur(14px);
+      background: rgba(14, 14, 18, 0.96);
+      backdrop-filter: blur(16px);
       border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
     .dock-tab.is-active {
@@ -71,7 +65,7 @@
 
     /* Go & Track compass heading tape */
     .compass-tape {
-      background: rgba(12, 12, 15, 0.94);
+      background: rgba(10, 10, 14, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
@@ -85,31 +79,30 @@
       font-size: 11px;
       font-weight: 700;
       color: #cbd5e1;
-      letter-spacing: 0.04em;
     }
     .compass-tick::before {
       content: '';
       width: 1.5px;
       height: 8px;
       background: rgba(255, 255, 255, 0.35);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .compass-tick.cardinal {
       color: #ffffff;
       font-size: 12px;
     }
     .compass-tick.cardinal::before {
-      height: 13px;
+      height: 12px;
       width: 2px;
       background: #f97316;
     }
 
-    /* Leaflet custom controls styling */
+    /* Leaflet overrides */
     .leaflet-control-attribution {
-      background: rgba(10, 10, 12, 0.72) !important;
+      background: rgba(10, 10, 12, 0.75) !important;
       color: #94a3b8 !important;
       font-size: 9px !important;
-      margin-bottom: 74px !important;
+      margin-bottom: 76px !important;
     }
     .leaflet-control-attribution a { color: #cbd5e1 !important; }
     .leaflet-popup-content-wrapper, .leaflet-popup-tip {
@@ -118,7 +111,7 @@
       border: 1px solid #2e2e36;
     }
 
-    /* Marker icons */
+    /* Custom pins */
     .processor-pin {
       display: flex;
       align-items: center;
@@ -128,7 +121,7 @@
       border-radius: 9999px;
       background: #d97706;
       border: 2px solid #ffffff;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.65);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.7);
       font-size: 14px;
     }
     .waypoint-pin {
@@ -139,8 +132,22 @@
       height: 28px;
       border-radius: 9999px;
       border: 2px solid #ffffff;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.65);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.7);
       font-size: 13px;
+    }
+    .checkstation-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border: 2px solid #fef08a;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.8);
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
     }
   </style>
 </head>
@@ -149,7 +156,7 @@
   <!-- FULL-SCREEN INTERACTIVE MAP -->
   <div id="map"></div>
 
-  <!-- GO & TRACK / COMPASS MODE TOP HEADING TAPE -->
+  <!-- GO & TRACK / COMPASS HEADING TAPE -->
   <div id="compassTapeBar" class="fixed top-0 left-0 right-0 z-[1050] hidden compass-tape h-12 overflow-hidden">
     <div class="relative w-full h-full flex items-start justify-center">
       <div class="absolute top-0 left-1/2 -translate-x-1/2 w-0.5 h-full bg-orange-500 z-10 pointer-events-none"></div>
@@ -157,14 +164,14 @@
     </div>
   </div>
 
-  <!-- TOP OVERLAY: BRAND HEADER + LEGAL DISCLAIMER + SEARCH -->
+  <!-- TOP OVERLAY: BRAND, SEARCH, BASEMAP, DISCLAIMER -->
   <header id="topHeader" class="fixed top-0 left-0 right-0 z-[1000] pointer-events-none px-3 pt-2.5 sm:px-4 transition-all">
-    <div class="max-w-3xl mx-auto pointer-events-auto space-y-2">
+    <div class="max-w-3xl mx-auto pointer-events-auto space-y-1.5">
       <!-- Top Row -->
       <div class="flex items-center gap-2">
-        <div class="flex items-center gap-2 bg-zinc-950/92 backdrop-blur-md border border-zinc-800 rounded-2xl px-3 py-2 shadow-xl shrink-0">
+        <div class="flex items-center gap-1.5 bg-zinc-950/92 backdrop-blur-md border border-zinc-800 rounded-2xl px-2.5 py-2 shadow-xl shrink-0">
           <div class="w-6 h-6 rounded-lg bg-orange-600 flex items-center justify-center text-white font-black text-xs">X</div>
-          <span class="text-xs sm:text-sm font-extrabold tracking-tight text-white">GA <span class="text-orange-500">HuntMap</span></span>
+          <span class="text-xs font-extrabold tracking-tight text-white hidden sm:inline">GA <span class="text-orange-500">HuntMap</span></span>
         </div>
 
         <!-- Search Input -->
@@ -172,22 +179,28 @@
           <input
             id="searchInput"
             type="text"
-            placeholder="Search WMAs, Cobb, processors..."
+            placeholder="Search WMAs, counties, processors..."
             class="w-full bg-zinc-950/92 backdrop-blur-md border border-zinc-800 focus:border-orange-500 rounded-2xl pl-3 pr-8 py-2 text-xs text-white placeholder-zinc-400 outline-none shadow-xl"
           />
           <button id="clearSearchBtn" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white text-xs font-bold px-1">✕</button>
           <div id="searchResults" class="hidden absolute left-0 right-0 mt-1.5 bg-zinc-950/98 border border-zinc-800 rounded-2xl shadow-2xl max-h-60 overflow-y-auto divide-y divide-zinc-800/80 z-[1200]"></div>
         </div>
 
-        <!-- Basemap Quick Toggle -->
+        <!-- Quick Basemap Switcher -->
         <button id="quickBasemapBtn" type="button" class="bg-zinc-950/92 backdrop-blur-md border border-zinc-800 hover:border-orange-500 rounded-2xl px-3 py-2 text-[11px] font-bold text-orange-400 shadow-xl shrink-0">
           Sat+Roads
         </button>
       </div>
 
-      <!-- Legal Disclaimer Banner -->
-      <div class="bg-amber-950/90 backdrop-blur-md border border-amber-500/40 rounded-xl px-3 py-1.5 text-[10px] sm:text-[11px] font-semibold text-amber-100 text-center shadow-lg">
-        Reference map only — verify seasons, quotas, and boundaries with Georgia DNR / USACE before hunting
+      <!-- Disclaimer + GPS Status Row -->
+      <div class="flex items-center justify-between gap-2 bg-zinc-950/88 backdrop-blur-md border border-zinc-800/90 rounded-xl px-2.5 py-1 shadow-lg">
+        <span class="text-[10px] sm:text-[11px] font-medium text-amber-200 truncate">
+          Approx. reference boundaries — verify with GA DNR / USACE before hunting
+        </span>
+        <span id="gpsBadge" class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/40 text-[10px] font-bold text-sky-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+          Cobb Ref
+        </span>
       </div>
 
       <!-- Active Tool Banners -->
@@ -213,23 +226,24 @@
       <div id="wpBanner" class="hidden bg-emerald-950/95 border border-emerald-400/60 rounded-xl px-3 py-2 flex items-center justify-between gap-2 shadow-lg">
         <div class="flex items-center gap-2 text-xs text-emerald-100">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="wpBannerText" class="font-semibold">Tap anywhere on map to place pin</span>
+          <span id="wpBannerText" class="font-semibold">Tap anywhere on map to drop pin</span>
         </div>
         <button id="cancelWpBtn" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-white text-[11px] font-semibold">Cancel</button>
       </div>
     </div>
   </header>
 
-  <!-- FLOATING LEFT LEGEND (Desktop/Tablet) -->
+  <!-- FLOATING LEFT LEGEND -->
   <div class="fixed left-3 bottom-24 z-[900] hidden sm:flex flex-col gap-1.5 bg-zinc-950/90 backdrop-blur-md border border-zinc-800 rounded-2xl px-3 py-2.5 shadow-xl text-[11px] font-medium text-zinc-200">
     <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-[#39FF14]/35 border-2 border-[#39FF14]"></span> State WMA</div>
-    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-emerald-500/35 border border-emerald-300"></span> National Forest</div>
-    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-blue-500/45 border border-blue-300"></span> USACE Corps Tract</div>
+    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-[#E040FB]/25 border-2 border-dashed border-[#E040FB]"></span> Quota / Raffle Hunt</div>
+    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-cyan-400/35 border-2 border-cyan-400"></span> USACE Corps Tract</div>
+    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-red-500/40 border border-dashed border-red-400"></span> No-Hunting Zone</div>
+    <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-amber-500 border border-yellow-200 flex items-center justify-center text-[8px] font-black text-white">P</span> Check Station / Parking</div>
     <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-amber-600 border border-white flex items-center justify-center text-[8px]">🥩</span> Meat Processor</div>
-    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-red-500/45 border border-dashed border-red-400"></span> No-Hunting Zone</div>
   </div>
 
-  <!-- FLOATING RIGHT MAP BUTTONS -->
+  <!-- FLOATING RIGHT MAP CONTROLS -->
   <div class="fixed right-3 bottom-24 z-[900] flex flex-col gap-2.5">
     <button id="openLayersBtn" type="button" title="Map Layers" class="w-11 h-11 rounded-2xl bg-zinc-950/92 backdrop-blur-md border border-zinc-700 hover:border-orange-500 text-white flex items-center justify-center shadow-xl active:scale-95 transition">
       <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -239,7 +253,7 @@
     </button>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
+  <!-- TOAST -->
   <div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-28 z-[1400] hidden bg-zinc-950/95 border border-zinc-700 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl whitespace-nowrap"></div>
 
   <!-- LAYERS SHEET -->
@@ -261,13 +275,13 @@
           <span class="text-zinc-200">State WMAs</span>
           <input type="checkbox" data-layer="wmas" checked class="w-4 h-4 accent-[#39FF14]" />
         </label>
-        <label class="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2.5 cursor-pointer">
-          <span class="text-zinc-200">National Forest</span>
-          <input type="checkbox" data-layer="nf" checked class="w-4 h-4 accent-emerald-500" />
+        <label class="flex items-center justify-between bg-zinc-900 border border-[#E040FB]/40 rounded-xl px-3 py-2.5 cursor-pointer col-span-2">
+          <span class="text-fuchsia-200">Quota / Raffle Hunts (Apply Online)</span>
+          <input type="checkbox" data-layer="quota" checked class="w-4 h-4 accent-[#E040FB]" />
         </label>
         <label class="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2.5 cursor-pointer">
-          <span class="text-zinc-200">USACE Corps</span>
-          <input type="checkbox" data-layer="corps" checked class="w-4 h-4 accent-blue-500" />
+          <span class="text-zinc-200">USACE Corps Land</span>
+          <input type="checkbox" data-layer="corps" checked class="w-4 h-4 accent-cyan-400" />
         </label>
         <label class="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2.5 cursor-pointer">
           <span class="text-zinc-200">No-Hunting Zones</span>
@@ -278,12 +292,12 @@
           <input type="checkbox" data-layer="processors" checked class="w-4 h-4 accent-amber-500" />
         </label>
         <label class="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2.5 cursor-pointer">
-          <span class="text-zinc-200">Roads &amp; Labels</span>
-          <input type="checkbox" data-layer="roadsLabels" checked class="w-4 h-4 accent-orange-500" />
+          <span class="text-zinc-200">Check Stations / Parking</span>
+          <input type="checkbox" data-layer="checkstations" checked class="w-4 h-4 accent-yellow-400" />
         </label>
         <label class="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2.5 cursor-pointer">
-          <span class="text-zinc-200">County Lines</span>
-          <input type="checkbox" data-layer="counties" checked class="w-4 h-4 accent-zinc-400" />
+          <span class="text-zinc-200">Roads &amp; Labels</span>
+          <input type="checkbox" data-layer="roadsLabels" checked class="w-4 h-4 accent-orange-500" />
         </label>
         <label class="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2.5 cursor-pointer">
           <span class="text-zinc-200">My Waypoints</span>
@@ -293,24 +307,26 @@
     </div>
   </div>
 
-  <!-- TRACT / PROCESSOR DETAIL BOTTOM SHEET -->
+  <!-- DETAIL SLIDE-UP SHEET (TRACT / CHECK STATION / PROCESSOR) -->
   <div id="detailSheet" class="fixed inset-x-0 bottom-[72px] z-[1160] hidden max-w-2xl mx-auto">
-    <div class="bg-zinc-950/98 backdrop-blur-xl border-t border-x border-zinc-800 rounded-t-3xl shadow-2xl p-4 space-y-3">
+    <div class="bg-zinc-950/98 backdrop-blur-xl border-t border-x border-zinc-800 rounded-t-3xl shadow-2xl max-h-[65vh] overflow-y-auto p-4 space-y-3">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span id="detailBadge" class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#39FF14]/20 text-[#39FF14] border border-[#39FF14]/50 mb-1">WMA</span>
-          <h3 id="detailTitle" class="text-lg font-extrabold text-white leading-tight">Title</h3>
-          <p id="detailMeta" class="text-xs text-zinc-400 mt-0.5">County • Distance</p>
+          <span id="detailBadge" class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#39FF14]/20 text-[#39FF14] border border-[#39FF14]/50 mb-1">State WMA</span>
+          <h3 id="detailTitle" class="text-lg font-extrabold text-white leading-tight">Name</h3>
+          <p id="detailMeta" class="text-xs text-zinc-400 mt-0.5">County • Acres • Distance</p>
         </div>
         <button id="closeDetailBtn" type="button" class="text-zinc-400 hover:text-white text-sm font-bold px-2 py-1">✕</button>
       </div>
       <p id="detailDesc" class="text-xs text-zinc-200 leading-relaxed"></p>
+      <div id="detailQuotaBox" class="hidden bg-fuchsia-950/60 border border-[#E040FB]/60 rounded-2xl p-3 space-y-2"></div>
+      <div id="detailCheckStation" class="hidden bg-amber-950/50 border border-yellow-500/40 rounded-2xl p-3 space-y-2"></div>
       <div id="detailReminder" class="hidden bg-amber-950/60 border border-amber-500/40 rounded-xl px-3 py-2 text-[11px] text-amber-200 font-medium"></div>
       <div id="detailActions" class="flex gap-2 pt-1"></div>
     </div>
   </div>
 
-  <!-- TAB 1: OFFLINE MAPS DRAWER -->
+  <!-- TAB 1: OFFLINE MAPS -->
   <div id="drawer-offline" class="fixed inset-x-0 bottom-[72px] z-[1080] hidden max-w-2xl mx-auto">
     <div class="bg-zinc-950/98 backdrop-blur-xl border-t border-x border-zinc-800 rounded-t-3xl shadow-2xl max-h-[68vh] overflow-y-auto p-4 space-y-3.5">
       <div class="flex items-center justify-between">
@@ -321,7 +337,7 @@
       <label class="flex items-center justify-between p-3 rounded-2xl bg-zinc-900 border border-zinc-800 cursor-pointer">
         <div>
           <div class="text-sm font-bold text-white">Only use offline maps</div>
-          <div class="text-[11px] text-zinc-400">Prefer cached tiles &amp; saved GeoJSON snapshots</div>
+          <div class="text-[11px] text-zinc-400">Prefer cached tiles &amp; saved boundary snapshots</div>
         </div>
         <input id="onlyOfflineToggle" type="checkbox" class="w-5 h-5 accent-orange-500" />
       </label>
@@ -332,7 +348,7 @@
 
       <div id="offlineProgressBox" class="hidden bg-zinc-900 border border-zinc-800 rounded-2xl p-3 space-y-1.5">
         <div class="flex justify-between text-xs font-semibold text-zinc-200">
-          <span id="offlineProgressLabel">Caching tiles...</span>
+          <span id="offlineProgressLabel">Downloading region...</span>
           <span id="offlineProgressPct">0%</span>
         </div>
         <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
@@ -347,7 +363,7 @@
     </div>
   </div>
 
-  <!-- TAB 2: MY CONTENT DRAWER -->
+  <!-- TAB 2: MY CONTENT -->
   <div id="drawer-content" class="fixed inset-x-0 bottom-[72px] z-[1080] hidden max-w-2xl mx-auto">
     <div class="bg-zinc-950/98 backdrop-blur-xl border-t border-x border-zinc-800 rounded-t-3xl shadow-2xl max-h-[68vh] overflow-y-auto p-4 space-y-3.5">
       <div class="flex items-center justify-between">
@@ -365,7 +381,6 @@
       <div id="contentCategoryChips" class="flex gap-1.5 overflow-x-auto no-scrollbar">
         <button type="button" data-cat="all" class="content-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-zinc-950">All Content</button>
         <button type="button" data-cat="waypoints" class="content-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800">Waypoints</button>
-        <button type="button" data-cat="routes" class="content-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800">Routes</button>
         <button type="button" data-cat="areas" class="content-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800">Areas</button>
         <button type="button" data-cat="tracks" class="content-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800">Tracks</button>
         <button type="button" data-cat="lines" class="content-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800">Lines</button>
@@ -375,7 +390,7 @@
     </div>
   </div>
 
-  <!-- TAB 3: TOOLS DRAWER -->
+  <!-- TAB 3: TOOLS -->
   <div id="drawer-tools" class="fixed inset-x-0 bottom-[72px] z-[1080] hidden max-w-2xl mx-auto">
     <div class="bg-zinc-950/98 backdrop-blur-xl border-t border-x border-zinc-800 rounded-t-3xl shadow-2xl max-h-[68vh] overflow-y-auto p-4 space-y-3.5">
       <div class="flex items-center justify-between">
@@ -428,7 +443,7 @@
     </div>
   </div>
 
-  <!-- TAB 4: INSIGHTS DRAWER -->
+  <!-- TAB 4: INSIGHTS -->
   <div id="drawer-insights" class="fixed inset-x-0 bottom-[72px] z-[1080] hidden max-w-2xl mx-auto">
     <div class="bg-zinc-950/98 backdrop-blur-xl border-t border-x border-zinc-800 rounded-t-3xl shadow-2xl max-h-[68vh] overflow-y-auto p-4 space-y-3.5">
       <div class="flex items-center justify-between gap-2">
@@ -436,7 +451,7 @@
           <h2 class="text-base font-extrabold text-white">Insights</h2>
           <span class="text-xs text-zinc-400">ZIP</span>
           <input id="insightsZipInput" type="text" value="30114" maxlength="5" class="w-16 bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-0.5 text-xs font-mono text-white" />
-          <button id="insightsZipApplyBtn" type="button" class="px-2.5 py-1 rounded-lg bg-orange-600 text-white text-[11px] font-bold">Update</button>
+          <button id="insightsZipApplyBtn" type="button" class="px-2.5 py-1 rounded-lg bg-orange-600 text-white text-[11px] font-bold">Set</button>
         </div>
         <button type="button" data-close-drawer class="text-xs font-bold text-zinc-400 hover:text-white px-2 py-1">Close</button>
       </div>
@@ -466,7 +481,7 @@
       <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3 flex items-center justify-between">
         <div>
           <div class="text-xs font-extrabold text-white">Whitetail Rut Countdown</div>
-          <div class="text-[11px] text-zinc-400">Phase: Post-Rut / Late Season Recovery</div>
+          <div class="text-[11px] text-zinc-400">Phase: Late Season Recovery</div>
         </div>
         <div class="text-right">
           <div class="text-sm font-extrabold text-orange-400">295 days</div>
@@ -476,7 +491,7 @@
 
       <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3 space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-white">Local Hunters' Reports (Last 3 Days)</span>
+          <span class="text-xs font-extrabold text-white">Local Hunters' Reports</span>
           <button id="openReportModalBtn" type="button" class="px-2.5 py-1 rounded-lg bg-orange-600 text-white text-[11px] font-bold">+ Add Report</button>
         </div>
         <div class="grid grid-cols-4 gap-1.5 text-center text-[11px]">
@@ -505,7 +520,7 @@
           <button id="toggleCamFormBtn" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-white text-[11px] font-bold">+ Add Camera</button>
         </div>
         <div id="camFormBox" class="hidden space-y-2 bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
-          <input id="camNameInput" type="text" placeholder="Camera name (e.g., Creek Bottom Cam)" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+          <input id="camNameInput" type="text" placeholder="Camera name (e.g., Ridge Oak Cam)" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
           <div class="grid grid-cols-2 gap-2">
             <input id="camWindInput" type="text" placeholder="Wind (e.g., 2 SW)" class="bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
             <input id="camPhotoUrlInput" type="url" placeholder="Photo URL (optional)" class="bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
@@ -517,26 +532,30 @@
     </div>
   </div>
 
-  <!-- TAB 5: GO & TRACK TELEMETRY BAR -->
+  <!-- TAB 5: GO & TRACK -->
   <div id="drawer-track" class="fixed inset-x-0 bottom-[72px] z-[1080] hidden max-w-2xl mx-auto">
     <div class="bg-zinc-950/96 backdrop-blur-xl border-t border-x border-zinc-800 rounded-t-3xl shadow-2xl p-3.5 space-y-2.5">
-      <div class="grid grid-cols-4 gap-2 text-center">
+      <div class="grid grid-cols-4 gap-1.5 text-center">
         <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-2">
-          <div id="trackTimeVal" class="text-sm font-mono font-extrabold text-white">00:00:00</div>
-          <div class="text-[10px] text-zinc-400">Time</div>
+          <div id="trackLatLngVal" class="text-[11px] font-mono font-extrabold text-white truncate">33.95,-84.55</div>
+          <div class="text-[10px] text-zinc-400">Lat / Lng</div>
         </div>
         <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-2">
-          <div id="trackDistVal" class="text-sm font-mono font-extrabold text-white">0.00 mi</div>
-          <div class="text-[10px] text-zinc-400">Distance</div>
+          <div id="trackElevVal" class="text-xs font-mono font-extrabold text-white">1,045 ft</div>
+          <div class="text-[10px] text-zinc-400">Altitude</div>
         </div>
         <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-2">
-          <div id="trackSpeedVal" class="text-sm font-mono font-extrabold text-white">0.0 mph</div>
+          <div id="trackSpeedVal" class="text-xs font-mono font-extrabold text-white">0.0 mph</div>
           <div class="text-[10px] text-zinc-400">Speed</div>
         </div>
         <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-2">
-          <div id="trackElevVal" class="text-sm font-mono font-extrabold text-white">1,045 ft</div>
-          <div class="text-[10px] text-zinc-400">Elevation</div>
+          <div id="trackAccVal" class="text-xs font-mono font-extrabold text-emerald-400">±16 ft</div>
+          <div class="text-[10px] text-zinc-400">Accuracy</div>
         </div>
+      </div>
+      <div class="flex items-center justify-between text-[11px] px-1 text-zinc-300">
+        <span>Elapsed: <strong id="trackTimeVal" class="font-mono text-white">00:00:00</strong></span>
+        <span>Distance: <strong id="trackDistVal" class="font-mono text-white">0.00 mi</strong></span>
       </div>
       <div class="grid grid-cols-2 gap-2">
         <button id="shareLocationBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">Share Location</button>
@@ -583,7 +602,7 @@
         <option value="Parking">🚗 Parking / Access</option>
         <option value="Meat Processor">🥩 Meat Processor / Cooler</option>
       </select>
-      <input id="wpPhoneInput" type="tel" placeholder="Phone (optional, for processors)" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+      <input id="wpPhoneInput" type="tel" placeholder="Phone (optional)" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
       <textarea id="wpNotesInput" rows="2" placeholder="Notes..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white"></textarea>
       <div class="flex gap-2">
         <button id="cancelWpModalBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-zinc-800 text-xs font-bold text-zinc-200">Cancel</button>
@@ -616,7 +635,6 @@
         <h3 class="text-base font-extrabold text-white">7-Day Wind Calendar</h3>
         <button id="closeWindModalBtn" type="button" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
       </div>
-      <p class="text-[11px] text-zinc-400">North Georgia ridge &amp; funnel forecast (best scents blown away from bedding).</p>
       <div id="windCalendarGrid" class="grid grid-cols-7 gap-1 text-center text-[10px]"></div>
     </div>
   </div>
@@ -625,260 +643,454 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // =========================================================================
-      // 1. CONSTANTS & CURATED NORTH GEORGIA DATA
-      // =========================================================================
-      const COBB_CENTER = [33.9526, -84.5499];
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof L === 'undefined') {
+        document.body.insertAdjacentHTML('beforeend',
+          '<div class="fixed inset-0 z-[2000] flex items-center justify-center bg-zinc-950 p-6 text-center text-white text-sm">Map library failed to load. Please check your internet connection and reload.</div>'
+        );
+        return;
+      }
 
-      const HUNTING_TRACTS = [
+      // =========================================================================
+      // 1. DATA: NORTH GEORGIA HUNTING LANDS & MEAT PROCESSORS
+      // =========================================================================
+      var COBB_CENTER = [33.9526, -84.5499];
+
+      var HUNTING_TRACTS = [
         {
           id: 'allatoona-wma',
           name: 'Allatoona WMA',
-          type: 'wma',
+          type: 'wmas',
           badge: 'State WMA',
           county: 'Cherokee / Bartow',
-          acres: '~9,400 acres',
-          manager: 'Georgia DNR WRD',
-          desc: 'Closest major public hunting WMA to Cobb County. Mostly archery-only on select tracts with steep hardwood ridges surrounding Lake Allatoona.',
+          owner: 'Georgia DNR WRD',
+          acres: '~7,589 ac',
+          notes: 'Closest major public WMA to Cobb County. Hardwood ridges and lake-shore funnels. Check GA DNR for archery-only tracts, sign-in, and seasonal dates.',
           url: 'https://georgiawildlife.com/allatoona-wma',
           center: [34.185, -84.635],
           coords: [
             [34.230, -84.675], [34.235, -84.595], [34.170, -84.565],
             [34.140, -84.620], [34.155, -84.685], [34.205, -84.695]
-          ]
+          ],
+          checkStation: {
+            label: 'Allatoona WMA Check Station & Parking',
+            address: '6231 State Route 20, White, GA 30184',
+            lat: 34.1643,
+            lng: -84.6664,
+            phone: '706-295-6041',
+            region: 'DNR Region 1',
+            verified: true,
+            notes: 'Verified main check station off Hwy 20. Park in designated lots only and sign in online or at the kiosk before hunting.'
+          }
+        },
+        {
+          id: 'allatoona-corps',
+          name: 'Allatoona Lake USACE Corps Tracts',
+          type: 'corps',
+          badge: 'USACE Corps',
+          county: 'Cobb / Cherokee / Bartow',
+          owner: 'U.S. Army Corps of Engineers',
+          acres: '~2,777 ac',
+          notes: 'Select Corps shoreline tracts allow regulated archery hunting with a valid permit. Never hunt near campgrounds, boat ramps, or developed parks.',
+          url: 'https://www.sam.usace.army.mil/Missions/Civil-Works/Recreation/Allatoona-Lake/',
+          center: [34.132, -84.700],
+          coords: [
+            [34.160, -84.745], [34.162, -84.655], [34.108, -84.650],
+            [34.105, -84.738]
+          ],
+          checkStation: {
+            label: 'Allatoona Lake Project Office / Access',
+            address: '1138 Georgia 20 Spur SE, Cartersville, GA 30121 (Approx. Reference)',
+            lat: 34.1480,
+            lng: -84.7120,
+            phone: '678-721-6700',
+            region: 'USACE Allatoona',
+            verified: false,
+            notes: 'Confirm specific permitted parking areas, gates, and seasonal hunting permits in the Go Outdoors GA app or USACE Allatoona Lake map.'
+          }
+        },
+        {
+          id: 'sheffield-wma',
+          name: 'Sheffield WMA',
+          type: 'wmas',
+          badge: 'State WMA',
+          county: 'Paulding',
+          owner: 'Georgia DNR WRD',
+          acres: '~5,556 ac',
+          notes: 'Archery-only WMA bordering Paulding Forest west of Cobb County. Rolling pine and oak ridges with solid whitetail and turkey populations.',
+          url: 'https://georgiawildlife.com/sheffield-wma',
+          center: [34.035, -84.920],
+          coords: [
+            [34.070, -84.960], [34.072, -84.880], [34.000, -84.875],
+            [33.998, -84.955]
+          ],
+          checkStation: {
+            label: 'Sheffield WMA Sign-In Kiosk / Access',
+            address: 'Sheffield Rd area, Dallas, GA 30132 (Approx. Pin)',
+            lat: 34.0380,
+            lng: -84.9180,
+            phone: '706-295-6041',
+            region: 'DNR Region 1',
+            verified: false,
+            notes: 'Archery-only WMA. Confirm the specific open parking gate and sign-in kiosk location in the Go Outdoors GA app or GA DNR map.'
+          }
         },
         {
           id: 'paulding-forest-wma',
           name: 'Paulding Forest WMA',
-          type: 'wma',
+          type: 'wmas',
           badge: 'State WMA',
           county: 'Paulding / Polk',
-          acres: '~26,000 acres',
-          manager: 'Georgia DNR WRD',
-          desc: 'Large public pine/hardwood tract west of Cobb County. Known for deer, turkey, and small game. Check sign-in and quota dates before hunting.',
+          owner: 'Georgia DNR WRD',
+          acres: '~28,183 ac',
+          notes: 'Expansive public hunting area west of Marietta. Offers deer, turkey, and small game seasons. Verify quota and sign-in requirements.',
           url: 'https://georgiawildlife.com/paulding-forest-wma',
-          center: [33.980, -84.990],
+          center: [33.950, -85.015],
           coords: [
-            [34.045, -85.055], [34.050, -84.925], [33.930, -84.915],
-            [33.920, -85.040], [33.985, -85.065]
-          ]
-        },
-        {
-          id: 'pine-log-sheffield',
-          name: 'Pine Log / Sheffield WMA',
-          type: 'wma',
-          badge: 'State WMA',
-          county: 'Bartow / Cherokee',
-          acres: '~14,000+ acres',
-          manager: 'Georgia DNR WRD',
-          desc: 'Classic North Georgia ridge hunting just north of Cartersville/Acworth. Verify current public access status and check-in rules with GA DNR.',
-          url: 'https://georgiawildlife.com/locations/hunting',
-          center: [34.245, -84.785],
-          coords: [
-            [34.300, -84.835], [34.305, -84.735], [34.205, -84.730],
-            [34.195, -84.825]
-          ]
+            [34.015, -85.090], [34.020, -84.945], [33.890, -84.940],
+            [33.885, -85.075], [33.955, -85.095]
+          ],
+          checkStation: {
+            label: 'Paulding Forest WMA Check Station & Parking',
+            address: '6700 Braswell Mountain Road, Rockmart, GA 30153',
+            lat: 33.9900,
+            lng: -84.9570,
+            phone: '706-295-6041',
+            region: 'DNR Region 1',
+            verified: true,
+            notes: 'Verified main check station on Braswell Mountain Rd. Sign in online via Go Outdoors GA or at the kiosk prior to hunting.'
+          }
         },
         {
           id: 'mcgraw-ford-wma',
           name: 'McGraw Ford WMA',
-          type: 'wma',
+          type: 'wmas',
           badge: 'State WMA',
-          county: 'Cherokee / Forsyth',
-          acres: '~2,000 acres',
-          manager: 'Georgia DNR WRD',
-          desc: 'Etowah River corridor archery-only tract northeast of Canton. Great morning river-bottom access and deer travel funnels.',
+          county: 'Cherokee',
+          owner: 'Georgia DNR WRD',
+          acres: '~2,067 ac',
+          notes: 'Scenic Etowah River corridor archery-only WMA northeast of Canton. Great river-bottom travel corridors for morning sits.',
           url: 'https://georgiawildlife.com/mcgraw-ford-wma',
           center: [34.250, -84.335],
           coords: [
             [34.275, -84.365], [34.278, -84.305], [34.228, -84.302],
             [34.225, -84.368]
-          ]
+          ],
+          checkStation: {
+            label: 'McGraw Ford WMA Sign-In Kiosk / Access',
+            address: 'Hwy 372 / Ball Ground area, GA 30107 (Approx. Pin)',
+            lat: 34.2485,
+            lng: -84.3380,
+            phone: '706-295-6041',
+            region: 'DNR Region 1',
+            verified: false,
+            notes: 'Archery-only WMA along the Etowah River. Confirm exact parking gate and kiosk location in the Go Outdoors GA app or GA DNR map.'
+          }
         },
         {
           id: 'dawson-forest-wma',
           name: 'Dawson Forest WMA',
-          type: 'wma',
+          type: 'wmas',
           badge: 'State WMA',
-          county: 'Dawson',
-          acres: '~25,000 acres',
-          manager: 'Georgia DNR / City of Atlanta',
-          desc: 'Expansive tract with Burnt Mountain and Etowah tracts. Strong deer, bear, turkey, and trout fishing access.',
+          county: 'Dawson / Pickens',
+          owner: 'Georgia DNR / City of Atlanta',
+          acres: '~10,130 ac',
+          notes: 'Large North Georgia tract featuring Burnt Mountain and Etowah River bottoms. Deer, bear, turkey, and small game opportunities.',
           url: 'https://georgiawildlife.com/dawson-forest-wma',
           center: [34.430, -84.200],
           coords: [
             [34.490, -84.260], [34.495, -84.135], [34.370, -84.130],
             [34.365, -84.255]
-          ]
+          ],
+          checkStation: {
+            label: 'Dawson Forest WMA Check Station (Main)',
+            address: 'Dawson Forest Rd area, Dawsonville, GA 30534 (Approx. Pin)',
+            lat: 34.4260,
+            lng: -84.1980,
+            phone: '706-295-6041',
+            region: 'DNR Region 1',
+            verified: false,
+            notes: 'Multiple tracts (City of Atlanta / Burnt Mountain / Amicalola). Confirm the specific check station and parking gate in the Go Outdoors GA app or DNR map.'
+          }
         },
         {
           id: 'coosawattee-wma',
           name: 'Coosawattee WMA',
-          type: 'wma',
+          type: 'wmas',
           badge: 'State WMA',
-          county: 'Murray / Gilmer / Gordon',
-          acres: '~16,000 acres',
-          manager: 'Georgia DNR / USACE',
-          desc: 'Mountain foothill hunting surrounding Carters Lake. Mix of hardwood slopes, river bottoms, and quota/open dates.',
+          county: 'Gordon / Murray',
+          owner: 'Georgia DNR / USACE',
+          acres: '~16,000 ac',
+          notes: 'Foothill hardwood terrain surrounding Carters Lake. Mix of open sign-in hunts and quota dates.',
           url: 'https://georgiawildlife.com/coosawattee-wma',
           center: [34.615, -84.630],
           coords: [
             [34.675, -84.695], [34.680, -84.565], [34.565, -84.560],
             [34.560, -84.690]
-          ]
-        },
-        {
-          id: 'chattahoochee-nf',
-          name: 'Chattahoochee National Forest (Blue Ridge)',
-          type: 'nf',
-          badge: 'National Forest',
-          county: 'North Georgia Mountains',
-          acres: '750,000+ acres total',
-          manager: 'US Forest Service',
-          desc: 'Vast public national forest open to statewide seasons outside closed WMAs and developed recreation areas.',
-          url: 'https://www.fs.usda.gov/conf',
-          center: [34.725, -84.250],
-          coords: [
-            [34.840, -84.500], [34.845, -83.950], [34.620, -83.950],
-            [34.615, -84.500]
-          ]
-        },
-        {
-          id: 'allatoona-corps',
-          name: 'Allatoona Lake USACE Corps Shoreline',
-          type: 'corps',
-          badge: 'USACE Corps',
-          county: 'Cobb / Cherokee / Bartow',
-          acres: 'Select shoreline units',
-          manager: 'U.S. Army Corps of Engineers',
-          desc: 'Select shoreline parcels permit regulated archery hunting by Corps permit. Never assume campgrounds or parks are open.',
-          url: 'https://www.sam.usace.army.mil/Missions/Civil-Works/Recreation/Allatoona-Lake/',
-          center: [34.145, -84.700],
-          coords: [
-            [34.170, -84.745], [34.172, -84.655], [34.122, -84.650],
-            [34.118, -84.738]
-          ]
+          ],
+          checkStation: {
+            label: 'Coosawattee WMA Check Station / Access',
+            address: 'Old Hwy 411 / Carters Lake area, Chatsworth, GA 30705 (Approx. Pin)',
+            lat: 34.6120,
+            lng: -84.6280,
+            phone: '706-295-6041',
+            region: 'DNR Region 1',
+            verified: false,
+            notes: 'Multiple USACE & DNR tracts around Carters Lake. Confirm specific gate, parking lot, and sign-in kiosk in the Go Outdoors GA app or DNR map.'
+          }
         },
         {
           id: 'kennesaw-mtn-nohunt',
-          name: 'Kennesaw Mountain NBP (NO HUNTING)',
+          name: 'Kennesaw Mountain National Battlefield Park',
           type: 'nohunt',
           badge: 'No-Hunting Zone',
-          county: 'Cobb County',
-          acres: '~2,900 acres',
-          manager: 'National Park Service',
-          desc: 'Federal battlefield park inside Cobb County. Hunting and firearm discharge are strictly prohibited.',
+          county: 'Cobb',
+          owner: 'National Park Service',
+          acres: '~2,900 ac',
+          notes: 'STRICTLY NO HUNTING. Federal battlefield park inside Cobb County. Firearms and hunting are prohibited.',
           url: 'https://www.nps.gov/kemo/',
           center: [33.968, -84.585],
           coords: [
             [33.992, -84.602], [33.990, -84.568], [33.946, -84.572],
             [33.948, -84.608]
           ]
+        },
+        {
+          id: 'berry-college-wma',
+          name: 'Berry College WMA',
+          type: 'quota',
+          badge: 'QUOTA / RAFFLE DRAW REQUIRED',
+          county: 'Floyd (near Rome)',
+          owner: 'Georgia DNR / Berry College',
+          acres: '~15,000 ac',
+          notes: 'Firearms deer/bear hunts are Q1000 quota drawn (Oct 28–31 & Dec 2–5, 2026); specialty hunt Jan 2–3, 2027. Campus and wildlife refuge are strictly closed to hunting and cannot be used for access.',
+          quotaDetails: 'Deer/Bear Firearms: Q1000 Quota Draw (Oct 28–31 & Dec 2–5, 2026). Specialty hunt: Jan 2–3, 2027.',
+          deadlines: 'Sept 1 (Deer) • Feb 15 (Turkey) • Aug 15 (Dove) via Go Outdoors GA priority-point system.',
+          url: 'https://georgiawildlife.com/berry-college-wma',
+          center: [34.290, -85.190],
+          coords: [
+            [34.335, -85.245], [34.340, -85.135], [34.248, -85.130],
+            [34.245, -85.240]
+          ],
+          checkStation: {
+            label: 'Berry College WMA Check Station / Access',
+            address: 'Huffaker Rd / Lavender Mtn area, Rome, GA 30165 (Approx. Pin)',
+            lat: 34.2895,
+            lng: -85.1910,
+            phone: '706-295-6041',
+            region: 'DNR Region 1',
+            verified: false,
+            notes: 'DO NOT access via Berry College campus or refuge. Verify open WMA check station gate and parking in Go Outdoors GA.'
+          }
+        },
+        {
+          id: 'treat-mountain-wma',
+          name: 'Treat Mountain WMA',
+          type: 'quota',
+          badge: 'QUOTA / RAFFLE DRAW REQUIRED',
+          county: 'Polk / Haralson',
+          owner: 'Georgia DNR WRD',
+          acres: '~6,000 ac',
+          notes: 'Rugged ridge terrain near the Alabama line offering Q200 quota firearms deer/bear hunts.',
+          quotaDetails: 'Deer/Bear Firearms: Q200 Quota Draw.',
+          deadlines: 'Sept 1 (Deer) • Feb 15 (Turkey) • Aug 15 (Dove) via Go Outdoors GA priority-point system.',
+          url: 'https://georgiawildlife.com/treat-mountain-wma',
+          center: [33.900, -85.220],
+          coords: [
+            [33.940, -85.270], [33.942, -85.175], [33.862, -85.172],
+            [33.860, -85.268]
+          ]
+        },
+        {
+          id: 'tallapoosa-river-wma',
+          name: 'Tallapoosa River WMA',
+          type: 'quota',
+          badge: 'QUOTA / RAFFLE DRAW REQUIRED',
+          county: 'Haralson',
+          owner: 'Georgia DNR WRD',
+          acres: '~3,100 ac',
+          notes: 'Bottomland and hardwood hills along the Tallapoosa River featuring Q200 quota firearms deer/bear hunts.',
+          quotaDetails: 'Deer/Bear Firearms: Q200 Quota Draw.',
+          deadlines: 'Sept 1 (Deer) • Feb 15 (Turkey) • Aug 15 (Dove) via Go Outdoors GA priority-point system.',
+          url: 'https://georgiawildlife.com/tallapoosa-river-wma',
+          center: [33.760, -85.260],
+          coords: [
+            [33.792, -85.300], [33.794, -85.220], [33.728, -85.218],
+            [33.726, -85.298]
+          ]
+        },
+        {
+          id: 'clybel-wma',
+          name: 'Clybel WMA',
+          type: 'quota',
+          badge: 'QUOTA / RAFFLE DRAW REQUIRED',
+          county: 'Jasper / Newton',
+          owner: 'Georgia DNR WRD',
+          acres: '~6,400 ac',
+          notes: 'Charlie Elliott Wildlife Center property with Q200 quota firearms deer hunts and managed wildlife openings.',
+          quotaDetails: 'Deer Firearms: Q200 Quota Draw.',
+          deadlines: 'Sept 1 (Deer) • Feb 15 (Turkey) • Aug 15 (Dove) via Go Outdoors GA priority-point system.',
+          url: 'https://georgiawildlife.com/clybel-wma',
+          center: [33.470, -83.740],
+          coords: [
+            [33.512, -83.790], [33.515, -83.690], [33.430, -83.688],
+            [33.428, -83.788]
+          ]
+        },
+        {
+          id: 'bf-grant-wma',
+          name: 'B.F. Grant WMA',
+          type: 'quota',
+          badge: 'QUOTA / RAFFLE DRAW REQUIRED',
+          county: 'Putnam',
+          owner: 'University of Georgia / GA DNR',
+          acres: '~11,400 ac',
+          notes: 'Highly sought-after managed research forest near Eatonton offering Q300 firearms deer and Q80 turkey quota hunts.',
+          quotaDetails: 'Deer Firearms: Q300 Quota Draw • Turkey: Q80 Quota Draw.',
+          deadlines: 'Sept 1 (Deer) • Feb 15 (Turkey) • Aug 15 (Dove) via Go Outdoors GA priority-point system.',
+          url: 'https://georgiawildlife.com/b-f-grant-wma',
+          center: [33.400, -83.490],
+          coords: [
+            [33.448, -83.545], [33.450, -83.435], [33.352, -83.432],
+            [33.350, -83.542]
+          ]
+        },
+        {
+          id: 'joe-kurz-wma',
+          name: 'Joe Kurz WMA',
+          type: 'quota',
+          badge: 'QUOTA / RAFFLE DRAW REQUIRED',
+          county: 'Meriwether',
+          owner: 'Georgia DNR WRD',
+          acres: '~3,700 ac',
+          notes: 'Quality-buck managed WMA known for low hunter density with Q100 quota firearms deer hunts.',
+          quotaDetails: 'Deer Firearms: Q100 Quota Draw.',
+          deadlines: 'Sept 1 (Deer) • Feb 15 (Turkey) • Aug 15 (Dove) via Go Outdoors GA priority-point system.',
+          url: 'https://georgiawildlife.com/joe-kurz-wma',
+          center: [33.140, -84.560],
+          coords: [
+            [33.175, -84.602], [33.178, -84.518], [33.105, -84.515],
+            [33.102, -84.600]
+          ]
+        },
+        {
+          id: 'blanton-creek-wma',
+          name: 'Blanton Creek WMA',
+          type: 'quota',
+          badge: 'QUOTA / RAFFLE DRAW REQUIRED',
+          county: 'Harris',
+          owner: 'Georgia DNR WRD',
+          acres: '~4,800 ac',
+          notes: 'Chattahoochee River / Lake Harding tract offering Q125 quota firearms deer hunts.',
+          quotaDetails: 'Deer Firearms: Q125 Quota Draw.',
+          deadlines: 'Sept 1 (Deer) • Feb 15 (Turkey) • Aug 15 (Dove) via Go Outdoors GA priority-point system.',
+          url: 'https://georgiawildlife.com/blanton-creek-wma',
+          center: [32.780, -85.110],
+          coords: [
+            [32.818, -85.155], [32.820, -85.065], [32.742, -85.062],
+            [32.740, -85.152]
+          ]
+        },
+        {
+          id: 'rum-creek-wma',
+          name: 'Rum Creek WMA',
+          type: 'quota',
+          badge: 'QUOTA / RAFFLE DRAW REQUIRED',
+          county: 'Monroe',
+          owner: 'Georgia DNR WRD',
+          acres: '~5,800 ac',
+          notes: 'Lake Juliette area WMA offering Q200 quota firearms deer hunts.',
+          quotaDetails: 'Deer Firearms: Q200 Quota Draw.',
+          deadlines: 'Sept 1 (Deer) • Feb 15 (Turkey) • Aug 15 (Dove) via Go Outdoors GA priority-point system.',
+          url: 'https://georgiawildlife.com/rum-creek-wma',
+          center: [33.040, -83.770],
+          coords: [
+            [33.080, -83.820], [33.082, -83.722], [33.000, -83.720],
+            [32.998, -83.818]
+          ]
         }
       ];
 
-      const MEAT_PROCESSORS = [
+      var MEAT_PROCESSORS = [
+        { name: "Franguno's Wild Cuts", county: 'Cherokee', address: 'Canton, GA', phone: '770-479-9155', lat: 34.2368, lng: -84.4908 },
+        { name: 'West Georgia Deer Cooler', county: 'Paulding', address: 'Dallas, GA', phone: '770-445-3111', lat: 33.9237, lng: -84.8408 },
         { name: "Findley's Butcher Shop (Acworth)", county: 'Cobb / Cherokee', address: 'Acworth, GA', phone: '770-974-4555', lat: 34.0660, lng: -84.6769 },
         { name: "Findley's Butcher Shop (Cartersville)", county: 'Bartow', address: 'Cartersville, GA', phone: '770-382-7300', lat: 34.1651, lng: -84.7999 },
-        { name: "Findley's Butcher Shop (Douglasville)", county: 'Douglas', address: 'Douglasville, GA', phone: '770-942-4800', lat: 33.7515, lng: -84.7477 },
-        { name: "Sandy's Outdoor Enterprise", county: 'Cherokee', address: 'Canton, GA', phone: '770-479-9155', lat: 34.2368, lng: -84.4908 },
+        { name: 'Southside Deer Processing', county: 'Clayton / Metro', address: 'Conley, GA', phone: '404-366-5200', lat: 33.6437, lng: -84.3374 },
         { name: "Neese's Deer Processing", county: 'Cherokee', address: 'Woodstock, GA', phone: '770-926-5900', lat: 34.1150, lng: -84.5194 },
-        { name: "T. Holloway's Deer Processing", county: 'Bartow', address: 'White / Cartersville, GA', phone: '770-386-0111', lat: 34.2810, lng: -84.7450 },
-        { name: 'Gentry Deer Processing', county: 'Paulding', address: 'Dallas, GA', phone: '770-445-3111', lat: 33.9237, lng: -84.8408 },
-        { name: 'Two Old Boyz Deer Processing', county: 'Paulding', address: 'Hiram, GA', phone: '770-943-2211', lat: 33.8762, lng: -84.7624 },
-        { name: "Tennessee Jed's Processing", county: 'Dawson', address: 'Dawsonville, GA', phone: '706-216-3337', lat: 34.4212, lng: -84.1191 },
-        { name: 'West Georgia Deer Cooler', county: 'Carroll / Paulding', address: 'Villa Rica, GA', phone: '770-459-5511', lat: 33.7321, lng: -84.9191 },
-        { name: 'Rocky Mountain Deer Processing', county: 'Floyd', address: 'Rome, GA', phone: '706-232-8811', lat: 34.2570, lng: -85.1647 }
+        { name: "T. Holloway's Deer Processing", county: 'Bartow', address: 'White / Cartersville, GA', phone: '770-386-0111', lat: 34.2810, lng: -84.7450 }
       ];
 
       // =========================================================================
       // 2. HELPERS
       // =========================================================================
       function showToast(msg) {
-        const el = document.getElementById('toast');
+        var el = document.getElementById('toast');
+        if (!el) return;
         el.textContent = msg;
         el.classList.remove('hidden');
         clearTimeout(el._timer);
-        el._timer = setTimeout(() => el.classList.add('hidden'), 2400);
+        el._timer = setTimeout(function () { el.classList.add('hidden'); }, 2400);
       }
 
       function calcDistanceMiles(lat1, lon1, lat2, lon2) {
-        const R = 3958.8;
-        const dLat = (lat2 - lat1) * Math.PI / 180;
-        const dLon = (lon2 - lon1) * Math.PI / 180;
-        const a = Math.sin(dLat / 2) ** 2 +
+        var R = 3958.8;
+        var dLat = (lat2 - lat1) * Math.PI / 180;
+        var dLon = (lon2 - lon1) * Math.PI / 180;
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
           Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-          Math.sin(dLon / 2) ** 2;
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
         return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       }
 
-      function formatCoords(pt) {
-        return `${pt[0].toFixed(4)}, ${pt[1].toFixed(4)}`;
-      }
-
       // =========================================================================
-      // 3. MAP & BASEMAPS INITIALIZATION
+      // 3. MAP, DEDICATED POLYGON PANE & BASEMAPS
       // =========================================================================
-      const map = L.map('map', {
-        center: [34.08, -84.60],
+      var map = L.map('map', {
+        center: [34.10, -84.62],
         zoom: 10,
         zoomControl: false
       });
 
-      const esriSatellite = L.tileLayer(
+      // Dedicated high-z-index pane so hunting polygons ALWAYS render above tiles & labels
+      var huntingPane = map.createPane('huntingPane');
+      huntingPane.style.zIndex = '450';
+
+      var esriSatellite = L.tileLayer(
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         { maxZoom: 18, attribution: 'Tiles &copy; Esri' }
       );
-      const esriTransportation = L.tileLayer(
+      var esriRoads = L.tileLayer(
         'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',
         { maxZoom: 18, opacity: 0.92 }
       );
-      const esriPlacesLabels = L.tileLayer(
+      var esriLabels = L.tileLayer(
         'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
         { maxZoom: 18, opacity: 0.95 }
       );
-      const topoLayer = L.tileLayer(
+      var topoLayer = L.tileLayer(
         'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
         { maxZoom: 17, attribution: '&copy; OpenTopoMap' }
       );
-      const streetLayer = L.tileLayer(
+      var streetLayer = L.tileLayer(
         'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
         { maxZoom: 19, attribution: '&copy; OpenStreetMap' }
       );
 
       // Default: Sat + Roads
-      let currentBasemap = 'satRoads';
+      var currentBasemap = 'satRoads';
       esriSatellite.addTo(map);
 
-      const layers = {
-        roadsLabels: L.layerGroup([esriTransportation, esriPlacesLabels]).addTo(map),
-        counties: L.layerGroup().addTo(map),
+      var layers = {
+        roadsLabels: L.layerGroup([esriRoads, esriLabels]).addTo(map),
         wmas: L.layerGroup().addTo(map),
-        nf: L.layerGroup().addTo(map),
+        quota: L.layerGroup().addTo(map),
         corps: L.layerGroup().addTo(map),
         nohunt: L.layerGroup().addTo(map),
+        checkstations: L.layerGroup().addTo(map),
         processors: L.layerGroup().addTo(map),
         waypoints: L.layerGroup().addTo(map)
       };
-
-      // Subtle dashed Cobb / Cherokee / Bartow / Paulding county reference outlines
-      const countyOutlines = [
-        { name: 'Cobb County', coords: [[34.08, -84.66], [34.08, -84.42], [33.81, -84.42], [33.81, -84.66]] },
-        { name: 'Cherokee County', coords: [[34.37, -84.65], [34.37, -84.26], [34.08, -84.26], [34.08, -84.65]] },
-        { name: 'Bartow County', coords: [[34.42, -84.99], [34.42, -84.65], [34.08, -84.65], [34.08, -84.99]] },
-        { name: 'Paulding County', coords: [[34.08, -85.05], [34.08, -84.66], [33.81, -84.66], [33.81, -85.05]] }
-      ];
-      countyOutlines.forEach(c => {
-        L.polygon(c.coords, {
-          color: '#fef08a',
-          weight: 1.5,
-          dashArray: '6, 6',
-          opacity: 0.55,
-          fill: false,
-          interactive: false
-        }).addTo(layers.counties);
-      });
 
       function setBasemap(mode) {
         currentBasemap = mode;
@@ -886,7 +1098,7 @@
         map.removeLayer(topoLayer);
         map.removeLayer(streetLayer);
 
-        const quickBtn = document.getElementById('quickBasemapBtn');
+        var quickBtn = document.getElementById('quickBasemapBtn');
         if (mode === 'satRoads') {
           esriSatellite.addTo(map);
           if (!map.hasLayer(layers.roadsLabels)) layers.roadsLabels.addTo(map);
@@ -899,26 +1111,25 @@
           quickBtn.textContent = 'Street';
         }
 
-        document.querySelectorAll('.basemap-btn').forEach(btn => {
-          const active = btn.dataset.basemap === mode;
+        document.querySelectorAll('.basemap-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-basemap') === mode;
           btn.className = active
             ? 'basemap-btn py-2.5 px-2 rounded-2xl text-xs font-bold border bg-orange-600/20 border-orange-500 text-orange-300'
             : 'basemap-btn py-2.5 px-2 rounded-2xl text-xs font-bold border bg-zinc-900 border-zinc-800 text-zinc-300';
         });
       }
 
-      document.getElementById('quickBasemapBtn').addEventListener('click', () => {
-        const order = ['satRoads', 'topo', 'street'];
+      document.getElementById('quickBasemapBtn').addEventListener('click', function () {
+        var order = ['satRoads', 'topo', 'street'];
         setBasemap(order[(order.indexOf(currentBasemap) + 1) % order.length]);
       });
-      document.querySelectorAll('.basemap-btn').forEach(btn => {
-        btn.addEventListener('click', () => setBasemap(btn.dataset.basemap));
+      document.querySelectorAll('.basemap-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { setBasemap(btn.getAttribute('data-basemap')); });
       });
 
-      // Layer checkboxes
-      document.querySelectorAll('#layersSheet input[data-layer]').forEach(cb => {
-        cb.addEventListener('change', (e) => {
-          const group = layers[e.target.dataset.layer];
+      document.querySelectorAll('#layersSheet input[data-layer]').forEach(function (cb) {
+        cb.addEventListener('change', function (e) {
+          var group = layers[e.target.getAttribute('data-layer')];
           if (!group) return;
           if (e.target.checked) group.addTo(map);
           else map.removeLayer(group);
@@ -926,723 +1137,139 @@
       });
 
       // =========================================================================
-      // 4. RENDER TRACTS & MEAT PROCESSORS
+      // 4. RENDER HUNTING POLYGONS & MEAT PROCESSORS
       // =========================================================================
-      let userLocation = null;
-      let userMarker = null;
+      var userLocation = null;
+      var userMarker = null;
 
       function openTractDetail(t) {
-        const ref = userLocation || COBB_CENTER;
-        const dist = calcDistanceMiles(ref[0], ref[1], t.center[0], t.center[1]).toFixed(1);
-        const badgeEl = document.getElementById('detailBadge');
+        var ref = userLocation || COBB_CENTER;
+        var dist = calcDistanceMiles(ref[0], ref[1], t.center[0], t.center[1]).toFixed(1);
+        var badgeEl = document.getElementById('detailBadge');
         badgeEl.textContent = t.badge;
-        badgeEl.className = t.type === 'wma'
+        badgeEl.className = t.type === 'wmas'
           ? 'inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#39FF14]/20 text-[#39FF14] border border-[#39FF14]/50 mb-1'
-          : t.type === 'nohunt'
-          ? 'inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-red-500/20 text-red-300 border border-red-400/50 mb-1'
-          : 'inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 mb-1';
+          : t.type === 'quota'
+          ? 'inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#E040FB]/20 text-fuchsia-300 border border-[#E040FB]/70 mb-1'
+          : t.type === 'corps'
+          ? 'inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 mb-1'
+          : 'inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-red-500/20 text-red-300 border border-red-400/50 mb-1';
 
         document.getElementById('detailTitle').textContent = t.name;
-        document.getElementById('detailMeta').textContent = `${t.county} • ${t.acres} • ${dist} mi away`;
-        document.getElementById('detailDesc').textContent = `${t.desc} Managed by ${t.manager}.`;
+        document.getElementById('detailMeta').textContent = t.county + ' • ' + t.owner + ' • ' + t.acres + ' • ' + dist + ' mi';
+        document.getElementById('detailDesc').textContent = t.notes;
+
+        var quotaEl = document.getElementById('detailQuotaBox');
+        if (t.type === 'quota') {
+          quotaEl.innerHTML =
+            '<div class="text-[11px] font-extrabold uppercase tracking-wider text-fuchsia-300">🎟️ Quota / Raffle Draw Info</div>' +
+            '<div class="text-xs text-white font-semibold">' + (t.quotaDetails || 'Quota draw required for select firearms/specialty hunts.') + '</div>' +
+            '<div class="text-[11px] text-fuchsia-200/90"><strong>Deadlines:</strong> ' + (t.deadlines || 'Sept 1 Deer • Feb 15 Turkey • Aug 15 Dove (Go Outdoors GA priority points)') + '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">' +
+              '<a href="https://quotahunt.gooutdoorsgeorgia.com/" target="_blank" rel="noopener" class="text-center py-2 px-2.5 rounded-xl bg-[#E040FB] hover:bg-fuchsia-400 text-zinc-950 text-[11px] font-extrabold shadow-lg">Apply / Sign Up for Quota Draw</a>' +
+              '<a href="https://www.eregulations.com/georgia/hunting/quota-hunts" target="_blank" rel="noopener" class="text-center py-2 px-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-[#E040FB]/50 text-fuchsia-200 text-[11px] font-bold">Quota Hunt Rules &amp; Dates</a>' +
+            '</div>';
+          quotaEl.classList.remove('hidden');
+        } else {
+          quotaEl.innerHTML = '';
+          quotaEl.classList.add('hidden');
+        }
+
+        var csEl = document.getElementById('detailCheckStation');
+        if (t.checkStation) {
+          var cs = t.checkStation;
+          var csDist = calcDistanceMiles(ref[0], ref[1], cs.lat, cs.lng).toFixed(1);
+          csEl.innerHTML =
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div>' +
+                '<div class="text-[11px] font-extrabold uppercase tracking-wider text-yellow-300">📋 Check Station / Sign-In &amp; Parking</div>' +
+                '<div class="text-xs font-bold text-white mt-0.5">' + cs.label + '</div>' +
+              '</div>' +
+              '<span class="shrink-0 px-1.5 py-0.5 rounded text-[9px] font-extrabold ' + (cs.verified ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-zinc-800 text-zinc-300 border border-zinc-700') + '">' + (cs.verified ? 'Verified' : 'Approx Pin') + '</span>' +
+            '</div>' +
+            '<div class="text-[11px] text-zinc-200 leading-snug">' +
+              '<div><strong class="text-yellow-200">Address:</strong> ' + cs.address + '</div>' +
+              '<div><strong class="text-yellow-200">GPS:</strong> <span class="font-mono">' + cs.lat.toFixed(4) + ', ' + cs.lng.toFixed(4) + '</span> (' + csDist + ' mi)</div>' +
+              '<div><strong class="text-yellow-200">' + cs.region + ':</strong> <a href="tel:' + cs.phone.replace(/[^0-9]/g, '') + '" class="underline text-sky-300">' + cs.phone + '</a></div>' +
+            '</div>' +
+            '<div class="text-[10px] text-amber-200/90 leading-snug">' + cs.notes + '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-0.5">' +
+              '<a href="https://www.google.com/maps/dir/?api=1&destination=' + cs.lat + ',' + cs.lng + '" target="_blank" rel="noopener" class="text-center py-2 px-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-[11px] font-extrabold">Navigate to Check Station</a>' +
+              '<a href="https://license.gooutdoorsgeorgia.com/event/WMASignIn.aspx" target="_blank" rel="noopener" class="text-center py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold">Sign In Online (Go Outdoors GA)</a>' +
+            '</div>';
+          csEl.classList.remove('hidden');
+        } else {
+          csEl.innerHTML = '';
+          csEl.classList.add('hidden');
+        }
+
         document.getElementById('detailReminder').classList.add('hidden');
-        document.getElementById('detailActions').innerHTML = `
-          <a href="${t.url}" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-extrabold">DNR / Agency Info</a>
-          <a href="https://www.google.com/maps/dir/?api=1&destination=${t.center[0]},${t.center[1]}" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">Navigate</a>
-        `;
+        document.getElementById('detailActions').innerHTML =
+          '<a href="' + t.url + '" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-extrabold">Georgia DNR / Info</a>' +
+          '<a href="https://www.google.com/maps/dir/?api=1&destination=' + t.center[0] + ',' + t.center[1] + '" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">Navigate</a>';
+
         closeAllDrawers();
         document.getElementById('detailSheet').classList.remove('hidden');
       }
 
       function openProcessorDetail(p) {
-        const ref = userLocation || COBB_CENTER;
-        const dist = calcDistanceMiles(ref[0], ref[1], p.lat, p.lng).toFixed(1);
-        const badgeEl = document.getElementById('detailBadge');
+        var ref = userLocation || COBB_CENTER;
+        var dist = calcDistanceMiles(ref[0], ref[1], p.lat, p.lng).toFixed(1);
+        var badgeEl = document.getElementById('detailBadge');
         badgeEl.textContent = 'Meat Processor';
         badgeEl.className = 'inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/50 mb-1';
 
-        document.getElementById('detailTitle').textContent = `🥩 ${p.name}`;
-        document.getElementById('detailMeta').textContent = `${p.county} County • ${p.address} • ${dist} mi away`;
-        document.getElementById('detailDesc').textContent = `Deer & wild game processor. Call ahead during peak rut to confirm cooler capacity and hours.`;
-        const rem = document.getElementById('detailReminder');
+        document.getElementById('detailTitle').textContent = '🥩 ' + p.name;
+        document.getElementById('detailMeta').textContent = p.county + ' County • ' + p.address + ' • ' + dist + ' mi away';
+        document.getElementById('detailDesc').textContent = 'Local deer & wild game processor. Call ahead to confirm cooler space and drop-off hours.';
+        document.getElementById('detailQuotaBox').classList.add('hidden');
+        document.getElementById('detailCheckStation').classList.add('hidden');
+        var rem = document.getElementById('detailReminder');
         rem.textContent = 'Reminder: Have your Georgia Game Check confirmation number ready before drop-off.';
         rem.classList.remove('hidden');
 
-        document.getElementById('detailActions').innerHTML = `
-          <a href="tel:${p.phone.replace(/[^0-9]/g, '')}" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Call ${p.phone}</a>
-          <a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">Navigate</a>
-        `;
+        document.getElementById('detailActions').innerHTML =
+          '<a href="tel:' + p.phone.replace(/[^0-9]/g, '') + '" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Call ' + p.phone + '</a>' +
+          '<a href="https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lng + '" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">Navigate</a>';
+
         closeAllDrawers();
         document.getElementById('detailSheet').classList.remove('hidden');
       }
 
-      HUNTING_TRACTS.forEach(t => {
-        const style = t.type === 'wma'
-          ? { color: '#39FF14', weight: 3, fillColor: '#39FF14', fillOpacity: 0.22 }
-          : t.type === 'nf'
-          ? { color: '#34d399', weight: 2, fillColor: '#10b981', fillOpacity: 0.18 }
-          : t.type === 'corps'
-          ? { color: '#60a5fa', weight: 2, fillColor: '#3b82f6', fillOpacity: 0.25 }
-          : { color: '#f87171', weight: 2, dashArray: '5, 5', fillColor: '#ef4444', fillOpacity: 0.28 };
-
-        const poly = L.polygon(t.coords, style).addTo(layers[t.type]);
-        poly.on('click', (e) => {
-          L.DomEvent.stopPropagation(e);
-          openTractDetail(t);
-        });
-      });
-
-      const processorIcon = L.divIcon({
+      // Immediately draw all hunting polygons into huntingPane
+      var checkStationIcon = L.divIcon({
         className: '',
-        html: '<div class="processor-pin">🥩</div>',
+        html: '<div class="checkstation-pin" title="Check Station / Parking">P</div>',
         iconSize: [30, 30],
         iconAnchor: [15, 15]
       });
 
-      MEAT_PROCESSORS.forEach(p => {
-        const m = L.marker([p.lat, p.lng], { icon: processorIcon }).addTo(layers.processors);
-        m.on('click', (e) => {
+      HUNTING_TRACTS.forEach(function (t) {
+        var style = t.type === 'wmas'
+          ? { pane: 'huntingPane', color: '#39FF14', weight: 3, fillColor: '#39FF14', fillOpacity: 0.24 }
+          : t.type === 'quota'
+          ? { pane: 'huntingPane', color: '#E040FB', weight: 3, dashArray: '8, 5', fillColor: '#E040FB', fillOpacity: 0.22 }
+          : t.type === 'corps'
+          ? { pane: 'huntingPane', color: '#22d3ee', weight: 2.5, fillColor: '#06b6d4', fillOpacity: 0.28 }
+          : { pane: 'huntingPane', color: '#ef4444', weight: 2.5, dashArray: '6, 5', fillColor: '#ef4444', fillOpacity: 0.30 };
+
+        var poly = L.polygon(t.coords, style).addTo(layers[t.type]);
+        poly.bindTooltip(t.name, { direction: 'center', sticky: true, opacity: 0.9 });
+        poly.on('click', function (e) {
           L.DomEvent.stopPropagation(e);
-          openProcessorDetail(p);
+          openTractDetail(t);
         });
-      });
 
-      // =========================================================================
-      // 5. SEARCH BAR
-      // =========================================================================
-      const searchInput = document.getElementById('searchInput');
-      const searchResults = document.getElementById('searchResults');
-      const clearSearchBtn = document.getElementById('clearSearchBtn');
-
-      searchInput.addEventListener('input', () => {
-        const q = searchInput.value.trim().toLowerCase();
-        clearSearchBtn.classList.toggle('hidden', !q);
-        if (!q) {
-          searchResults.classList.add('hidden');
-          return;
-        }
-        const matches = [];
-        HUNTING_TRACTS.forEach(t => {
-          if (t.name.toLowerCase().includes(q) || t.county.toLowerCase().includes(q)) {
-            matches.push({ title: t.name, sub: `${t.badge} • ${t.county}`, lat: t.center[0], lng: t.center[1], onPick: () => openTractDetail(t) });
-          }
-        });
-        MEAT_PROCESSORS.forEach(p => {
-          if (p.name.toLowerCase().includes(q) || p.county.toLowerCase().includes(q)) {
-            matches.push({ title: `🥩 ${p.name}`, sub: `Processor • ${p.county}`, lat: p.lat, lng: p.lng, onPick: () => openProcessorDetail(p) });
-          }
-        });
-        if (!matches.length) {
-          searchResults.innerHTML = '<div class="px-3 py-2.5 text-xs text-zinc-400">No matches found.</div>';
-        } else {
-          searchResults.innerHTML = matches.map((m, i) => `
-            <button type="button" data-idx="${i}" class="w-full text-left px-3 py-2.5 hover:bg-zinc-900">
-              <div class="text-xs font-bold text-white">${m.title}</div>
-              <div class="text-[11px] text-zinc-400">${m.sub}</div>
-            </button>
-          `).join('');
-          searchResults.querySelectorAll('button[data-idx]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const item = matches[Number(btn.dataset.idx)];
-              map.setView([item.lat, item.lng], 12);
-              item.onPick();
-              searchResults.classList.add('hidden');
-            });
+        if (t.checkStation) {
+          var csMarker = L.marker([t.checkStation.lat, t.checkStation.lng], {
+            pane: 'huntingPane',
+            icon: checkStationIcon
+          }).addTo(layers.checkstations);
+          csMarker.bindTooltip('📋 ' + t.checkStation.label, { direction: 'top', offset: [0, -14], opacity: 0.95 });
+          csMarker.on('click', function (e) {
+            L.DomEvent.stopPropagation(e);
+            openTractDetail(t);
           });
-        }
-        searchResults.classList.remove('hidden');
-      });
-
-      clearSearchBtn.addEventListener('click', () => {
-        searchInput.value = '';
-        clearSearchBtn.classList.add('hidden');
-        searchResults.classList.add('hidden');
-      });
-
-      // =========================================================================
-      // 6. GEOLOCATION (WITH COBB COUNTY SIMULATOR FALLBACK)
-      // =========================================================================
-      function setUserDot(lat, lng, isSim) {
-        userLocation = [lat, lng];
-        if (userMarker) map.removeLayer(userMarker);
-        userMarker = L.circleMarker(userLocation, {
-          radius: 8, color: '#ffffff', weight: 2.5, fillColor: '#0ea5e9', fillOpacity: 1
-        }).addTo(map);
-        map.setView(userLocation, 12);
-        updateSosCoords();
-        showToast(isSim ? 'GPS blocked — using Cobb County simulator' : 'Centered on your GPS');
-      }
-
-      document.getElementById('locateBtn').addEventListener('click', () => {
-        if (!navigator.geolocation) {
-          setUserDot(COBB_CENTER[0], COBB_CENTER[1], true);
-          return;
-        }
-        navigator.geolocation.getCurrentPosition(
-          (pos) => setUserDot(pos.coords.latitude, pos.coords.longitude, false),
-          () => setUserDot(COBB_CENTER[0], COBB_CENTER[1], true),
-          { enableHighAccuracy: true, timeout: 6000 }
-        );
-      });
-
-      // =========================================================================
-      // 7. LOCAL STORAGE STORES (WAYPOINTS, CONTENT, OFFLINE, INSIGHTS)
-      // =========================================================================
-      let waypoints = [];
-      let contentStore = { folders: ['General', 'Cobb / Allatoona'], selectedFolder: 'All', category: 'all', areas: [], routes: [], tracks: [], lines: [] };
-      let offlineStore = { onlyOffline: false, regions: [] };
-      let insightsStore = {
-        zip: '30114',
-        reports: { scraping: 20, chasing: 16, cruising: 11, fawns: 11 },
-        cameras: [{ id: 'cam_1', name: 'Ridge Oak Cam', wind: '2 SW', photoUrl: 'https://placehold.co/96x64/18181b/f97316?text=Cam' }]
-      };
-
-      function loadStores() {
-        try { waypoints = JSON.parse(localStorage.getItem('ga_hm_wp') || '[]'); } catch (_) { waypoints = []; }
-        try { const c = JSON.parse(localStorage.getItem('ga_hm_content') || 'null'); if (c) contentStore = { ...contentStore, ...c }; } catch (_) {}
-        try { const o = JSON.parse(localStorage.getItem('ga_hm_offline') || 'null'); if (o) offlineStore = { ...offlineStore, ...o }; } catch (_) {}
-        try { const i = JSON.parse(localStorage.getItem('ga_hm_insights') || 'null'); if (i) insightsStore = { ...insightsStore, ...i }; } catch (_) {}
-
-        document.getElementById('onlyOfflineToggle').checked = !!offlineStore.onlyOffline;
-        document.getElementById('insightsZipInput').value = insightsStore.zip || '30114';
-      }
-
-      function saveWaypoints() { localStorage.setItem('ga_hm_wp', JSON.stringify(waypoints)); renderWaypoints(); }
-      function saveContent() { localStorage.setItem('ga_hm_content', JSON.stringify(contentStore)); renderMyContent(); }
-      function saveOffline() { localStorage.setItem('ga_hm_offline', JSON.stringify(offlineStore)); renderOfflineRegions(); }
-      function saveInsights() { localStorage.setItem('ga_hm_insights', JSON.stringify(insightsStore)); renderInsights(); }
-
-      function renderWaypoints() {
-        layers.waypoints.clearLayers();
-        waypoints.forEach(w => {
-          const icon = L.divIcon({
-            className: '',
-            html: `<div class="waypoint-pin" style="background:${w.color || '#ea580c'}">${w.emoji || '📍'}</div>`,
-            iconSize: [28, 28],
-            iconAnchor: [14, 14]
-          });
-          L.marker([w.lat, w.lng], { icon })
-            .bindPopup(`<b>${w.emoji || '📍'} ${w.label}</b><br><span style="font-size:11px;color:#cbd5e1">${w.type}</span>${w.notes ? `<br><span style="font-size:11px">${w.notes}</span>` : ''}`)
-            .addTo(layers.waypoints);
-        });
-      }
-
-      // =========================================================================
-      // 8. DRAWERS & 5-TAB NAVIGATION
-      // =========================================================================
-      let activeTab = null;
-
-      function closeAllDrawers() {
-        activeTab = null;
-        document.getElementById('layersSheet').classList.add('hidden');
-        document.getElementById('detailSheet').classList.add('hidden');
-        document.querySelectorAll('[id^="drawer-"]').forEach(d => d.classList.add('hidden'));
-        document.querySelectorAll('.dock-tab').forEach(b => b.classList.remove('is-active'));
-        document.getElementById('compassTapeBar').classList.add('hidden');
-        document.getElementById('topHeader').classList.remove('pt-12');
-      }
-
-      function toggleTab(tab) {
-        if (activeTab === tab) { closeAllDrawers(); return; }
-        closeAllDrawers();
-        activeTab = tab;
-        const drawer = document.getElementById(`drawer-${tab}`);
-        if (drawer) drawer.classList.remove('hidden');
-        const btn = document.querySelector(`.dock-tab[data-tab="${tab}"]`);
-        if (btn) btn.classList.add('is-active');
-
-        if (tab === 'track') {
-          document.getElementById('compassTapeBar').classList.remove('hidden');
-          document.getElementById('topHeader').classList.add('pt-12');
-          updateSosCoords();
-        }
-        if (tab === 'offline') renderOfflineRegions();
-        if (tab === 'content') renderMyContent();
-        if (tab === 'insights') renderInsights();
-        if (tab === 'tools') updateSosCoords();
-      }
-
-      document.querySelectorAll('.dock-tab').forEach(btn => {
-        btn.addEventListener('click', () => toggleTab(btn.dataset.tab));
-      });
-      document.querySelectorAll('[data-close-drawer]').forEach(btn => {
-        btn.addEventListener('click', closeAllDrawers);
-      });
-
-      document.getElementById('openLayersBtn').addEventListener('click', () => {
-        const isHidden = document.getElementById('layersSheet').classList.contains('hidden');
-        closeAllDrawers();
-        if (isHidden) document.getElementById('layersSheet').classList.remove('hidden');
-      });
-      document.getElementById('closeLayersBtn').addEventListener('click', () => document.getElementById('layersSheet').classList.add('hidden'));
-      document.getElementById('closeDetailBtn').addEventListener('click', () => document.getElementById('detailSheet').classList.add('hidden'));
-
-      // =========================================================================
-      // 9. MAP INTERACTION MODES (MEASURE, AREA SHAPE, WAYPOINT)
-      // =========================================================================
-      let measureMode = false, measurePts = [], measureLayer = L.layerGroup().addTo(map);
-      let areaMode = false, areaPts = [], areaPreviewLayer = L.layerGroup().addTo(map);
-      let wpMode = false, pendingWpLatLng = null, defaultWpIsProcessor = false;
-
-      const savedAreasLayer = L.layerGroup().addTo(map);
-      const savedTracksLayer = L.layerGroup().addTo(map);
-
-      function renderSavedPolys() {
-        savedAreasLayer.clearLayers();
-        contentStore.areas.forEach(a => {
-          if (a.visible) L.polygon(a.coords, { color: '#f97316', weight: 2.5, fillColor: '#f97316', fillOpacity: 0.22 }).addTo(savedAreasLayer);
-        });
-        savedTracksLayer.clearLayers();
-        contentStore.tracks.forEach(t => {
-          if (t.visible && t.coords.length > 1) L.polyline(t.coords, { color: '#ef4444', weight: 3.5 }).addTo(savedTracksLayer);
-        });
-      }
-
-      map.on('click', (e) => {
-        searchResults.classList.add('hidden');
-        if (measureMode) {
-          measurePts.push(e.latlng);
-          L.circleMarker(e.latlng, { radius: 5, color: '#fff', fillColor: '#38bdf8', fillOpacity: 1 }).addTo(measureLayer);
-          if (measurePts.length === 2) {
-            L.polyline(measurePts, { color: '#38bdf8', weight: 3, dashArray: '6, 4' }).addTo(measureLayer);
-            const mi = calcDistanceMiles(measurePts[0].lat, measurePts[0].lng, measurePts[1].lat, measurePts[1].lng);
-            const yds = Math.round(mi * 1760);
-            document.getElementById('measureText').textContent = `Distance: ${yds.toLocaleString()} yds (${mi.toFixed(2)} mi)`;
-            contentStore.lines.unshift({ id: 'ln_' + Date.now(), name: `Line ${contentStore.lines.length + 1}`, lengthText: `${yds} yds (${mi.toFixed(2)} mi)`, visible: true });
-            saveContent();
-            measurePts = [];
-          } else {
-            document.getElementById('measureText').textContent = 'Tap point 2 on map';
-          }
-          return;
-        }
-        if (areaMode) {
-          areaPts.push(e.latlng);
-          areaPreviewLayer.clearLayers();
-          areaPts.forEach(p => L.circleMarker(p, { radius: 5, color: '#fff', fillColor: '#f97316', fillOpacity: 1 }).addTo(areaPreviewLayer));
-          if (areaPts.length >= 2) L.polygon(areaPts, { color: '#f97316', weight: 2.5, fillColor: '#f97316', fillOpacity: 0.25 }).addTo(areaPreviewLayer);
-          document.getElementById('areaText').textContent = `${areaPts.length} pts — tap Save when done`;
-          return;
-        }
-        if (wpMode) {
-          pendingWpLatLng = e.latlng;
-          wpMode = false;
-          document.getElementById('wpBanner').classList.add('hidden');
-          document.getElementById('wpTypeSelect').value = defaultWpIsProcessor ? 'Meat Processor' : 'Tree Stand';
-          document.getElementById('wpModalTitle').textContent = defaultWpIsProcessor ? 'Add Meat Processor' : 'Add Waypoint';
-          const m = document.getElementById('wpModal');
-          m.classList.remove('hidden'); m.classList.add('flex');
-          return;
-        }
-        document.getElementById('detailSheet').classList.add('hidden');
-      });
-
-      document.getElementById('cancelMeasureBtn').addEventListener('click', () => {
-        measureMode = false; measurePts = []; measureLayer.clearLayers();
-        document.getElementById('measureBanner').classList.add('hidden');
-      });
-
-      document.getElementById('finishAreaBtn').addEventListener('click', () => {
-        if (areaPts.length < 3) { showToast('Tap at least 3 points'); return; }
-        contentStore.areas.unshift({
-          id: 'ar_' + Date.now(),
-          name: `Hunt Area ${contentStore.areas.length + 1}`,
-          folder: contentStore.selectedFolder === 'All' ? 'General' : contentStore.selectedFolder,
-          coords: areaPts.map(p => [p.lat, p.lng]),
-          visible: true
-        });
-        saveContent(); renderSavedPolys();
-        areaMode = false; areaPts = []; areaPreviewLayer.clearLayers();
-        document.getElementById('areaBanner').classList.add('hidden');
-        showToast('Hunt Area saved to My Content');
-      });
-      document.getElementById('cancelAreaBtn').addEventListener('click', () => {
-        areaMode = false; areaPts = []; areaPreviewLayer.clearLayers();
-        document.getElementById('areaBanner').classList.add('hidden');
-      });
-
-      document.getElementById('cancelWpBtn').addEventListener('click', () => {
-        wpMode = false; document.getElementById('wpBanner').classList.add('hidden');
-      });
-      document.getElementById('cancelWpModalBtn').addEventListener('click', () => {
-        const m = document.getElementById('wpModal'); m.classList.add('hidden'); m.classList.remove('flex');
-      });
-      document.getElementById('saveWpModalBtn').addEventListener('click', () => {
-        if (!pendingWpLatLng) return;
-        const type = document.getElementById('wpTypeSelect').value;
-        const emojiMap = { 'Tree Stand': '🌳', 'Deer Sign': '🦌', 'Trail Cam': '📸', 'Parking': '🚗', 'Meat Processor': '🥩' };
-        const colorMap = { 'Tree Stand': '#16a34a', 'Deer Sign': '#ea580c', 'Trail Cam': '#0284c7', 'Parking': '#475569', 'Meat Processor': '#d97706' };
-        waypoints.push({
-          id: 'wp_' + Date.now(),
-          lat: pendingWpLatLng.lat,
-          lng: pendingWpLatLng.lng,
-          label: document.getElementById('wpLabelInput').value.trim() || type,
-          type,
-          phone: document.getElementById('wpPhoneInput').value.trim(),
-          notes: document.getElementById('wpNotesInput').value.trim(),
-          emoji: emojiMap[type] || '📍',
-          color: colorMap[type] || '#ea580c'
-        });
-        saveWaypoints();
-        document.getElementById('wpLabelInput').value = '';
-        document.getElementById('wpPhoneInput').value = '';
-        document.getElementById('wpNotesInput').value = '';
-        const m = document.getElementById('wpModal'); m.classList.add('hidden'); m.classList.remove('flex');
-        showToast('Pin saved');
-      });
-
-      // =========================================================================
-      // 10. OFFLINE MAPS
-      // =========================================================================
-      document.getElementById('onlyOfflineToggle').addEventListener('change', (e) => {
-        offlineStore.onlyOffline = e.target.checked;
-        saveOffline();
-        showToast(offlineStore.onlyOffline ? 'Offline-first mode ON' : 'Online tiles ON');
-      });
-
-      function latLngToTile(lat, lng, z) {
-        const n = Math.pow(2, z);
-        const x = Math.floor(((lng + 180) / 360) * n);
-        const rad = lat * Math.PI / 180;
-        const y = Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n);
-        return { x, y };
-      }
-
-      document.getElementById('createOfflineMapBtn').addEventListener('click', async () => {
-        const b = map.getBounds();
-        const z = Math.min(13, Math.max(9, map.getZoom()));
-        const nw = latLngToTile(b.getNorth(), b.getWest(), z);
-        const se = latLngToTile(b.getSouth(), b.getEast(), z);
-        const urls = [];
-        for (let x = nw.x; x <= Math.min(se.x, nw.x + 2); x++) {
-          for (let y = nw.y; y <= Math.min(se.y, nw.y + 2); y++) {
-            urls.push(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`);
-          }
-        }
-        const box = document.getElementById('offlineProgressBox');
-        const bar = document.getElementById('offlineProgressBar');
-        const pct = document.getElementById('offlineProgressPct');
-        const lbl = document.getElementById('offlineProgressLabel');
-        box.classList.remove('hidden');
-
-        let cache = null;
-        try { if ('caches' in window) cache = await caches.open('ga-huntmap-v2'); } catch (_) {}
-        for (let i = 0; i < urls.length; i++) {
-          lbl.textContent = `Caching tile ${i + 1} / ${urls.length}...`;
-          if (cache) { try { await cache.add(urls[i]); } catch (_) {} }
-          const p = Math.round(((i + 1) / urls.length) * 100);
-          bar.style.width = `${p}%`;
-          pct.textContent = `${p}%`;
-        }
-        offlineStore.regions.unshift({
-          id: 'off_' + Date.now(),
-          name: `Z${z} (${b.getCenter().lat.toFixed(2)}, ${b.getCenter().lng.toFixed(2)})`,
-          tiles: urls.length,
-          date: new Date().toLocaleDateString()
-        });
-        saveOffline();
-        showToast('Offline region cached');
-      });
-
-      function renderOfflineRegions() {
-        const el = document.getElementById('offlineRegionsList');
-        if (!offlineStore.regions.length) {
-          el.innerHTML = '<div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400">No offline regions saved yet.</div>';
-          return;
-        }
-        el.innerHTML = offlineStore.regions.map(r => `
-          <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-between gap-2">
-            <div>
-              <div class="font-bold text-white">${r.name}</div>
-              <div class="text-[11px] text-zinc-400">${r.tiles} tiles • ${HUNTING_TRACTS.length} tracts • ${r.date}</div>
-            </div>
-            <button type="button" data-del-off="${r.id}" class="px-2.5 py-1 rounded-lg bg-red-600/20 text-red-300 text-[11px] font-bold">Delete</button>
-          </div>
-        `).join('');
-        el.querySelectorAll('button[data-del-off]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            offlineStore.regions = offlineStore.regions.filter(x => x.id !== btn.dataset.delOff);
-            saveOffline();
-          });
-        });
-      }
-
-      // =========================================================================
-      // 11. MY CONTENT
-      // =========================================================================
-      document.getElementById('createFolderBtn').addEventListener('click', () => {
-        contentStore.folders.push(`Folder ${contentStore.folders.length + 1}`);
-        saveContent(); showToast('Folder added');
-      });
-      document.getElementById('createHuntAreaBtn').addEventListener('click', () => {
-        closeAllDrawers(); areaMode = true; areaPts = []; areaPreviewLayer.clearLayers();
-        document.getElementById('areaBanner').classList.remove('hidden');
-      });
-      document.querySelectorAll('.content-cat-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          contentStore.category = btn.dataset.cat;
-          document.querySelectorAll('.content-cat-btn').forEach(b => {
-            b.className = b === btn
-              ? 'content-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-zinc-950'
-              : 'content-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800';
-          });
-          renderMyContent();
-        });
-      });
-
-      function renderMyContent() {
-        const fBar = document.getElementById('foldersBar');
-        const allFolders = ['All', ...contentStore.folders];
-        fBar.innerHTML = allFolders.map(f => `
-          <button type="button" data-folder="${f}" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold border ${contentStore.selectedFolder === f ? 'bg-orange-600/25 border-orange-500 text-orange-200' : 'bg-zinc-900 border-zinc-800 text-zinc-400'}">${f}</button>
-        `).join('');
-        fBar.querySelectorAll('button[data-folder]').forEach(btn => {
-          btn.addEventListener('click', () => { contentStore.selectedFolder = btn.dataset.folder; renderMyContent(); });
-        });
-
-        const rows = [];
-        const cat = contentStore.category;
-        const okFolder = f => contentStore.selectedFolder === 'All' || (f || 'General') === contentStore.selectedFolder;
-
-        if (cat === 'all' || cat === 'waypoints') waypoints.forEach(w => rows.push({ kind: 'waypoints', id: w.id, title: `${w.emoji} ${w.label}`, sub: w.type, vis: true }));
-        if (cat === 'all' || cat === 'areas') contentStore.areas.filter(a => okFolder(a.folder)).forEach(a => rows.push({ kind: 'areas', id: a.id, title: `📐 ${a.name}`, sub: `${a.coords.length} pts • ${a.folder}`, vis: a.visible }));
-        if (cat === 'all' || cat === 'tracks') contentStore.tracks.filter(t => okFolder(t.folder)).forEach(t => rows.push({ kind: 'tracks', id: t.id, title: `🥾 ${t.name}`, sub: `${t.distanceMi} mi • ${t.duration}`, vis: t.visible }));
-        if (cat === 'all' || cat === 'lines') contentStore.lines.forEach(l => rows.push({ kind: 'lines', id: l.id, title: `📏 ${l.name}`, sub: l.lengthText, vis: l.visible }));
-
-        const list = document.getElementById('myContentList');
-        if (!rows.length) {
-          list.innerHTML = '<div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400">No saved items yet.</div>';
-          return;
-        }
-        list.innerHTML = rows.map(r => `
-          <div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="font-bold text-white truncate">${r.title}</div>
-              <div class="text-[11px] text-zinc-400">${r.sub}</div>
-            </div>
-            <div class="flex gap-1.5 shrink-0">
-              ${r.kind !== 'waypoints' ? `<button type="button" data-tog="${r.kind}|${r.id}" class="px-2 py-1 rounded-lg bg-zinc-800 text-[10px] font-bold text-zinc-200">${r.vis ? 'Hide' : 'Show'}</button>` : ''}
-              <button type="button" data-del="${r.kind}|${r.id}" class="px-2 py-1 rounded-lg bg-red-600/20 text-[10px] font-bold text-red-300">Delete</button>
-            </div>
-          </div>
-        `).join('');
-
-        list.querySelectorAll('button[data-tog]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const [k, id] = btn.dataset.tog.split('|');
-            const item = (contentStore[k] || []).find(x => x.id === id);
-            if (item) item.visible = !item.visible;
-            saveContent(); renderSavedPolys();
-          });
-        });
-        list.querySelectorAll('button[data-del]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const [k, id] = btn.dataset.del.split('|');
-            if (k === 'waypoints') { waypoints = waypoints.filter(w => w.id !== id); saveWaypoints(); renderMyContent(); }
-            else { contentStore[k] = (contentStore[k] || []).filter(x => x.id !== id); saveContent(); renderSavedPolys(); }
-          });
-        });
-      }
-
-      // =========================================================================
-      // 12. TOOLS, COMPASS & WIND CALENDAR
-      // =========================================================================
-      let compassOn = false, compassHeading = 0;
-
-      function buildCompassTape() {
-        const labels = { 0: 'N', 45: 'NE', 90: 'E', 135: 'SE', 180: 'S', 225: 'SW', 270: 'W', 315: 'NW' };
-        let html = '';
-        for (let r = 0; r < 3; r++) {
-          for (let d = 0; d < 360; d += 15) {
-            html += `<div class="compass-tick ${d % 45 === 0 ? 'cardinal' : ''}">${labels[d] || d}</div>`;
-          }
-        }
-        document.getElementById('compassTapeTrack').innerHTML = html;
-        updateCompass(0);
-      }
-
-      function updateCompass(deg) {
-        compassHeading = ((deg % 360) + 360) % 360;
-        const pxPerDeg = 44 / 15;
-        document.getElementById('compassTapeTrack').style.transform = `translateX(${24 * 44 - compassHeading * pxPerDeg}px)`;
-      }
-
-      function updateSosCoords() {
-        const pt = userLocation || COBB_CENTER;
-        document.getElementById('sosCoordsText').textContent = `${userLocation ? 'GPS' : 'Cobb Ref'}: ${formatCoords(pt)}`;
-      }
-
-      document.getElementById('toolLineDistBtn').addEventListener('click', () => {
-        closeAllDrawers(); measureMode = true; measurePts = []; measureLayer.clearLayers();
-        document.getElementById('measureText').textContent = 'Tap point 1 on map to measure distance';
-        document.getElementById('measureBanner').classList.remove('hidden');
-      });
-      document.getElementById('toolAddWpBtn').addEventListener('click', () => {
-        closeAllDrawers(); wpMode = true; defaultWpIsProcessor = false;
-        document.getElementById('wpBanner').classList.remove('hidden');
-      });
-      document.getElementById('toolProcessorPinBtn').addEventListener('click', () => {
-        closeAllDrawers(); wpMode = true; defaultWpIsProcessor = true;
-        document.getElementById('wpBanner').classList.remove('hidden');
-      });
-      document.getElementById('toolPhotoPinBtn').addEventListener('click', () => {
-        closeAllDrawers(); wpMode = true; defaultWpIsProcessor = false;
-        document.getElementById('wpBanner').classList.remove('hidden');
-      });
-      document.getElementById('toolMarkLocBtn').addEventListener('click', () => {
-        const pt = userLocation || COBB_CENTER;
-        waypoints.push({ id: 'wp_' + Date.now(), lat: pt[0], lng: pt[1], label: 'Marked Location', type: 'Deer Sign', emoji: '🎯', color: '#ea580c', notes: 'Marked via Tools' });
-        saveWaypoints(); showToast('Current location pinned');
-      });
-      document.getElementById('toolAreaShapeBtn').addEventListener('click', () => document.getElementById('createHuntAreaBtn').click());
-      document.getElementById('toolCompassBtn').addEventListener('click', () => {
-        compassOn = !compassOn;
-        document.getElementById('toolCompassLabel').textContent = compassOn ? 'Compass: ON' : 'Compass Mode';
-        document.getElementById('compassTapeBar').classList.toggle('hidden', !compassOn);
-        document.getElementById('topHeader').classList.toggle('pt-12', compassOn);
-        showToast(compassOn ? 'Compass Mode enabled' : 'Compass Mode off');
-      });
-      document.getElementById('toolWindCalBtn').addEventListener('click', () => {
-        const days = ['Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu'];
-        const winds = ['NW 7', 'WNW 9', 'W 6', 'SW 11', 'N 5', 'NNW 8', 'NW 6'];
-        const scores = ['64%', '67%', '58%', '52%', '71%', '69%', '65%'];
-        document.getElementById('windCalendarGrid').innerHTML = days.map((d, i) => `
-          <div class="bg-zinc-900 border border-zinc-800 rounded-lg p-1.5">
-            <div class="font-bold text-white">${d}</div>
-            <div class="text-orange-400 font-semibold">${winds[i]}</div>
-            <div class="text-emerald-400">${scores[i]}</div>
-          </div>
-        `).join('');
-        const m = document.getElementById('windModal'); m.classList.remove('hidden'); m.classList.add('flex');
-      });
-      document.getElementById('closeWindModalBtn').addEventListener('click', () => {
-        const m = document.getElementById('windModal'); m.classList.add('hidden'); m.classList.remove('flex');
-      });
-
-      // =========================================================================
-      // 13. INSIGHTS
-      // =========================================================================
-      function renderInsights() {
-        document.getElementById('repScraping').textContent = insightsStore.reports.scraping;
-        document.getElementById('repChasing').textContent = insightsStore.reports.chasing;
-        document.getElementById('repCruising').textContent = insightsStore.reports.cruising;
-        document.getElementById('repFawns').textContent = insightsStore.reports.fawns;
-
-        const hrs = [
-          { t: '4 PM', temp: '54°', w: '2 mph' }, { t: '5 PM', temp: '52°', w: '0 mph' },
-          { t: '6 PM', temp: '48°', w: '0 mph' }, { t: '7 PM', temp: '46°', w: '0 mph' },
-          { t: '8 PM', temp: '45°', w: '1 mph' }
-        ];
-        document.getElementById('hourlyWeatherStrip').innerHTML = hrs.map(h => `
-          <div class="shrink-0 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-center min-w-[70px]">
-            <div class="text-[11px] font-bold text-white">${h.t}</div>
-            <div class="text-xs font-extrabold text-orange-400">${h.temp}</div>
-            <div class="text-[10px] text-zinc-400">${h.w}</div>
-          </div>
-        `).join('');
-
-        document.getElementById('trailCamerasList').innerHTML = insightsStore.cameras.map(c => `
-          <div class="flex items-center gap-3 bg-zinc-950 border border-zinc-800 rounded-xl p-2">
-            <img src="${c.photoUrl}" alt="${c.name}" onerror="this.src='https://placehold.co/96x64/18181b/f97316?text=Cam'" class="w-16 h-12 rounded-lg object-cover shrink-0" />
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold text-white truncate">${c.name}</div>
-              <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-orange-500/20 text-orange-300 text-[10px] font-bold">Wind: ${c.wind}</span>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      document.getElementById('insightsZipApplyBtn').addEventListener('click', () => {
-        insightsStore.zip = document.getElementById('insightsZipInput').value.trim() || '30114';
-        saveInsights(); showToast(`Forecast updated for ZIP ${insightsStore.zip}`);
-      });
-      document.getElementById('openReportModalBtn').addEventListener('click', () => {
-        const m = document.getElementById('reportModal'); m.classList.remove('hidden'); m.classList.add('flex');
-      });
-      document.getElementById('cancelReportBtn').addEventListener('click', () => {
-        const m = document.getElementById('reportModal'); m.classList.add('hidden'); m.classList.remove('flex');
-      });
-      document.getElementById('submitReportBtn').addEventListener('click', () => {
-        const k = document.getElementById('reportTypeSelect').value;
-        insightsStore.reports[k] = (insightsStore.reports[k] || 0) + 1;
-        saveInsights(); document.getElementById('cancelReportBtn').click(); showToast('Report added');
-      });
-      document.getElementById('toggleCamFormBtn').addEventListener('click', () => document.getElementById('camFormBox').classList.toggle('hidden'));
-      document.getElementById('saveCamBtn').addEventListener('click', () => {
-        insightsStore.cameras.unshift({
-          id: 'cam_' + Date.now(),
-          name: document.getElementById('camNameInput').value.trim() || 'Trail Cam',
-          wind: document.getElementById('camWindInput').value.trim() || '2 SW',
-          photoUrl: document.getElementById('camPhotoUrlInput').value.trim() || 'https://placehold.co/96x64/18181b/f97316?text=Cam'
-        });
-        document.getElementById('camNameInput').value = '';
-        document.getElementById('camWindInput').value = '';
-        document.getElementById('camPhotoUrlInput').value = '';
-        document.getElementById('camFormBox').classList.add('hidden');
-        saveInsights(); showToast('Trail camera saved');
-      });
-
-      // =========================================================================
-      // 14. GO & TRACK (SHARE LOCATION + RECORD TRACK)
-      // =========================================================================
-      let recording = false, trackTimer = null, trackSecs = 0, trackPts = [], liveLine = null;
-
-      document.getElementById('shareLocationBtn').addEventListener('click', () => {
-        const pt = userLocation || COBB_CENTER;
-        const url = `https://www.google.com/maps?q=${pt[0].toFixed(5)},${pt[1].toFixed(5)}`;
-        const ta = document.createElement('textarea');
-        ta.value = url; document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); } catch (_) {}
-        document.body.removeChild(ta);
-        showToast('Location link copied');
-      });
-
-      document.getElementById('recordTrackBtn').addEventListener('click', () => {
-        const btn = document.getElementById('recordTrackBtn');
-        if (!recording) {
-          recording = true; trackSecs = 0;
-          const start = userLocation || [map.getCenter().lat, map.getCenter().lng];
-          trackPts = [start];
-          if (liveLine) map.removeLayer(liveLine);
-          liveLine = L.polyline(trackPts, { color: '#ef4444', weight: 4 }).addTo(map);
-          btn.textContent = '■ Stop & Save Track';
-          btn.className = 'py-2.5 px-3 rounded-2xl bg-zinc-100 text-zinc-950 text-xs font-extrabold';
-
-          trackTimer = setInterval(() => {
-            trackSecs++;
-            const h = String(Math.floor(trackSecs / 3600)).padStart(2, '0');
-            const m = String(Math.floor((trackSecs % 3600) / 60)).padStart(2, '0');
-            const s = String(trackSecs % 60).padStart(2, '0');
-            document.getElementById('trackTimeVal').textContent = `${h}:${m}:${s}`;
-
-            const last = trackPts[trackPts.length - 1];
-            trackPts.push(userLocation ? [userLocation[0], userLocation[1]] : [last[0] + 0.00035, last[1] + 0.00025]);
-            liveLine.setLatLngs(trackPts);
-            updateCompass(compassHeading + 3);
-
-            let dist = 0;
-            for (let i = 1; i < trackPts.length; i++) dist += calcDistanceMiles(trackPts[i-1][0], trackPts[i-1][1], trackPts[i][0], trackPts[i][1]);
-            document.getElementById('trackDistVal').textContent = `${dist.toFixed(2)} mi`;
-            document.getElementById('trackSpeedVal').textContent = `${Math.min(dist / (trackSecs / 3600), 3.4).toFixed(1)} mph`;
-          }, 1000);
-          showToast('Recording track...');
-        } else {
-          recording = false; clearInterval(trackTimer);
-          btn.textContent = '● Record Track';
-          btn.className = 'py-2.5 px-3 rounded-2xl bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold shadow-lg';
-          let dist = 0;
-          for (let i = 1; i < trackPts.length; i++) dist += calcDistanceMiles(trackPts[i-1][0], trackPts[i-1][1], trackPts[i][0], trackPts[i][1]);
-          contentStore.tracks.unshift({
-            id: 'trk_' + Date.now(),
-            name: `Track ${contentStore.tracks.length + 1}`,
-            folder: 'General',
-            coords: trackPts,
-            distanceMi: dist.toFixed(2),
-            duration: document.getElementById('trackTimeVal').textContent,
-            visible: true
-          });
-          saveContent(); renderSavedPolys();
-          showToast('Track saved to My Content → Tracks');
         }
       });
 
